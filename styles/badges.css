@@ -1,0 +1,194 @@
+/* Little Bitch Profile Badge Injection — x.com/Twitter */
+/* Injected as a content script CSS on x.com and twitter.com */
+
+/* ─── Badge Container ─── */
+.lb-badge-container {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 6px;
+  position: relative;
+  z-index: 10;
+}
+
+.lb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  cursor: default;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.lb-badge:hover {
+  filter: brightness(1.3);
+  transform: scale(1.05);
+}
+
+/* ─── Badge Tooltip ─── */
+.lb-badge[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a1a1a;
+  color: #ccc;
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 100;
+  border: 1px solid #333;
+}
+
+/* ─── Tier: LB1 — lb verified ─── */
+.lb-badge--lb-verified {
+  background: #1a1a1a;
+  color: #777;
+  border: 1px solid #333;
+  font-weight: 500;
+}
+
+/* ─── Tier: LB2 — professional lb ─── */
+.lb-badge--lb-professional {
+  background: #1a1a0a;
+  color: #b8a030;
+  border: 1px solid #6a5a1a;
+  font-weight: 600;
+}
+
+/* ─── Tier: LB3 — senior lb ─── */
+.lb-badge--lb-senior {
+  background: #1a0a0a;
+  color: #e87840;
+  border: 1px solid #a84820;
+  font-weight: 600;
+}
+
+/* ─── Tier: LB4 — staff lb ─── */
+.lb-badge--lb-staff {
+  background: #1a0000;
+  color: #ff4444;
+  border: 1px solid #cc2222;
+  font-weight: 700;
+  animation: lb-pulse 2s ease-in-out infinite;
+}
+
+/* ─── Tier: LB5 — executive lb ⭐ ─── */
+.lb-badge--lb-executive {
+  background: #1a0800;
+  color: #ffd700;
+  border: 1.5px solid #ffaa00;
+  font-weight: 800;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+  animation: lb-glow 2s ease-in-out infinite;
+}
+
+@keyframes lb-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes lb-glow {
+  0%, 100% { box-shadow: 0 0 4px rgba(255, 215, 0, 0.2); }
+  50% { box-shadow: 0 0 12px rgba(255, 215, 0, 0.5); }
+}
+
+/* ─── Tier: NB1 — not a bitch ─── */
+.lb-badge--nb-certified {
+  background: #0a1a0a;
+  color: #3ac85a;
+  border: 1px solid #1a6a2a;
+  font-weight: 500;
+}
+
+/* ─── Tier: NB2 — respected ─── */
+.lb-badge--nb-respected {
+  background: #0a1a1a;
+  color: #3ac8c8;
+  border: 1px solid #1a5a5a;
+  font-weight: 600;
+}
+
+/* ─── Tier: NB3 — legendary ─── */
+.lb-badge--nb-legendary {
+  background: #0a0a1a;
+  color: #c8b840;
+  border: 1px solid #5a4a1a;
+  font-weight: 600;
+}
+
+/* ─── Tier: NB4 — deity ─── */
+.lb-badge--nb-deity {
+  background: #0a0a00;
+  color: #e0c850;
+  border: 1.5px solid #8a7a3a;
+  font-weight: 700;
+  box-shadow: 0 0 6px rgba(200, 168, 64, 0.2);
+}
+
+/* ─── Tier: NB5 — THE ONE ─── */
+.lb-badge--nb-the-one {
+  background: #0a0a00;
+  color: #ffd700;
+  border: 2px solid #ffd700;
+  font-weight: 900;
+  font-size: 12px;
+  padding: 3px 14px;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+  animation: nb-radiance 3s ease-in-out infinite;
+}
+
+@keyframes nb-radiance {
+  0%, 100% { box-shadow: 0 0 8px rgba(255, 215, 0, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); }
+}
+
+/* ─── Unrated State ─── */
+.lb-badge--unrated {
+  background: transparent;
+  color: #444;
+  border: 1px dashed #333;
+  font-weight: 400;
+}
+
+/* ─── Confetti Animation (on tier upgrade) ─── */
+.lb-confetti {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  animation: lb-confetti-fall 1.5s ease-out forwards;
+}
+
+@keyframes lb-confetti-fall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100px) rotate(360deg); opacity: 0; }
+}
+
+/* ─── Nomination Counter (popup badge on profile) ─── */
+.lb-nomination-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  color: #666;
+  margin-left: 4px;
+}
+
+/* ─── Responsive: shrink on mobile ─── */
+@media (max-width: 600px) {
+  .lb-badge {
+    font-size: 9px;
+    padding: 1px 6px;
+    line-height: 16px;
+  }
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little B...ch</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #0A0A0A;
+      color: #ccc;
+      width: 340px;
+      min-height: 400px;
+      padding: 16px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ff4444;
+      letter-spacing: 0.5px;
+    }
+    .title span { color: #555; }
+    .subtitle {
+      font-size: 10px;
+      color: #555;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .card {
+      background: #141414;
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 11px;
+      color: #666;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .profile-input {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .profile-input input {
+      flex: 1;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 10px;
+      color: #ccc;
+      font-size: 13px;
+      outline: none;
+    }
+    .profile-input input:focus {
+      border-color: #ff4444;
+    }
+    .profile-input input::placeholder { color: #444; }
+    .btn {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary {
+      background: #ff4444;
+      color: white;
+    }
+    .btn-primary:hover { background: #cc2222; }
+    .btn-secondary {
+      background: #1a1a1a;
+      color: #3ac85a;
+      border: 1px solid #2a6a2a;
+    }
+    .btn-secondary:hover { background: #2a2a2a; }
+    .btn-small {
+      padding: 6px 10px;
+      font-size: 11px;
+    }
+    .tier-display {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #1a1a1a;
+      margin-top: 8px;
+    }
+    .tier-label {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .tier-score {
+      font-size: 11px;
+      color: #666;
+    }
+    .tier-lb { color: #ff4444; }
+    .tier-nb { color: #3ac85a; }
+    .tier-none { color: #555; }
+    .status { font-size: 12px; color: #555; margin-top: 12px; }
+    .badge-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .preview-item {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      border: 1px solid #333;
+    }
+    .lb-badge--lb-verified { background: #1a1a1a; color: #777; border: 1px solid #333; }
+    .lb-badge--lb-professional { background: #1a1a0a; color: #b8a030; border: 1px solid #6a5a1a; }
+    .lb-badge--lb-senior { background: #1a0a0a; color: #e87840; border: 1px solid #a84820; }
+    .lb-badge--lb-staff { background: #1a0000; color: #ff4444; border: 1px solid #cc2222; }
+    .lb-badge--lb-executive { background: #1a0800; color: #ffd700; border: 1.5px solid #ffaa00; }
+    .lb-badge--nb-certified { background: #0a1a0a; color: #3ac85a; border: 1px solid #1a6a2a; }
+    .lb-badge--nb-respected { background: #0a1a1a; color: #3ac8c8; border: 1px solid #1a5a5a; }
+    .lb-badge--nb-legendary { background: #0a0a1a; color: #c8b840; border: 1px solid #5a4a1a; }
+    .lb-badge--nb-deity { background: #0a0a00; color: #e0c850; border: 1.5px solid #8a7a3a; }
+    .lb-badge--nb-the-one { background: #0a0a00; color: #ffd700; border: 2px solid #ffd700; }
+    .lb-badge--unrated { background: transparent; color: #444; border: 1px dashed #333; }
+    .msg { font-size: 12px; padding: 8px; border-radius: 8px; margin-top: 8px; }
+    .msg-success { background: #0a1a0a; color: #3ac85a; border: 1px solid #1a6a2a; }
+    .msg-error { background: #1a0a0a; color: #ff4444; border: 1px solid #4a1a1a; }
+    .footer { text-align: center; font-size: 9px; color: #333; margin-top: 16px; letter-spacing: 0.5px; }
+    .immunity-row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="title">Little B<span>...</span>ch</div>
+      <div class="subtitle">Honest Profile Badging</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Check a Profile</div>
+    <div class="profile-input">
+      <input type="text" id="handleInput" placeholder="@username" />
+      <button class="btn btn-primary" id="checkBtn">Check</button>
+    </div>
+    <div id="resultArea"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Nominate</div>
+    <div class="profile-input">
+      <input type="text" id="nominateInput" placeholder="@username" />
+      <button class="btn btn-primary btn-small" id="nominateBtn">👇 Nominate</button>
+    </div>
+    <div class="profile-input" style="margin-top: 6px;">
+      <input type="text" id="immunityInput" placeholder="@username" />
+      <button class="btn btn-secondary btn-small" id="immunityBtn">🛡️ Clear</button>
+    </div>
+    <div id="actionMsg"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Badge Tiers Preview</div>
+    <div class="badge-preview" id="tierPreview"></div>
+  </div>
+
+  <div class="footer">Little B...ch v1.0.0 — The internet's most honest profile badging system</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
