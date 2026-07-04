@@ -86,11 +86,11 @@
     result.score = Math.max(0, Math.min(100, result.score));
     const tier = Algorithms.scoreToTier(result.score);
 
-    // Check immunity status
+    // Check immunity status (paid, or vote-based: immunity votes > nominations)
     let isImmune = false;
     try {
-      const immunity = await Nominations.getImmunity(`@${handle}`);
-      if (immunity.paidUntil && immunity.paidUntil > Date.now()) isImmune = true;
+      const status = await Nominations.getImmuneStatus(`@${handle}`);
+      isImmune = status.immune;
     } catch (e) {}
 
     // Inject badge

@@ -121,5 +121,18 @@ const Nominations = (() => {
     return (noms.count * 2) - (imm.votes * 2);
   }
 
-  return { getAll, getForHandle, nominate, voteImmunity, getImmunity, getNominationAdjustment };
+  /**
+   * Determine immunity status for a handle.
+   * Vote-based (free) immunity: net immunity votes > nomination count.
+   * Paid immunity: an active paidUntil timestamp.
+   */
+  async function getImmuneStatus(handle) {
+    const noms = await getForHandle(handle);
+    const imm = await getImmunity(handle);
+    const paidImmune = !!(imm.paidUntil && imm.paidUntil > Date.now());
+    const voteImmune = imm.votes > noms.count;
+    return { immune: paidImmune || voteImmune, paidImmune, voteImmune };
+  }
+
+  return { getAll, getForHandle, nominate, voteImmunity, getImmunity, getNominationAdjustment, getImmuneStatus };
 })();
