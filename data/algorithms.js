@@ -112,24 +112,24 @@ const Algorithms = (() => {
     const withLikes = recentPosts.filter(p => p.likeCount > 0);
     
     let boost = 0;
-    let reason = '';
-    
+    let reasons = [];
+
     // High reply ratio = terminally online argument haver
     const replyRatio = withReplies.length / recentPosts.length;
-    if (replyRatio > 0.7) { boost += 8; reason = 'high reply ratio (argument haver)'; }
+    if (replyRatio > 0.7) { boost += 8; reasons.push('high reply ratio (argument haver)'); }
     else if (replyRatio > 0.4) { boost += 3; }
-    
+
     // High likes but low retweets — vanity pattern
     const tweetWithEng = recentPosts.filter(p => p.likeCount > 0 && p.retweetCount > 0);
     if (tweetWithEng.length > 0) {
       const avgLikes = recentPosts.reduce((s, p) => s + p.likeCount, 0) / recentPosts.length;
       const avgRetweets = recentPosts.reduce((s, p) => s + p.retweetCount, 0) / recentPosts.length;
       if (avgLikes > 50 && avgRetweets / avgLikes < 0.1) {
-        boost += 5; reason = 'vanity engagement (likes >> retweets)';
+        boost += 5; reasons.push('vanity engagement (likes >> retweets)');
       }
     }
-    
-    return { boost, reason };
+
+    return { boost, reason: reasons.join(' • ') };
   }
 
   /**
